@@ -162,7 +162,14 @@ a.locked{opacity:.55;cursor:not-allowed}
   text-shadow:0 2px 18px rgba(0,0,0,.6);text-wrap:balance}
 .hero p.lede{max-width:640px;font-size:16px;color:#ccd6ef;margin-top:14px;text-wrap:balance;
   text-shadow:0 2px 14px rgba(0,0,0,.55)}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;justify-content:center}
+.hero-cta{display:flex;flex-direction:column;align-items:stretch;gap:14px;margin:34px auto 0;max-width:620px}
+.hero-cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-cta-row .btn{flex:1 1 auto;justify-content:center}
+.btn-results{position:relative;justify-content:center;width:100%;padding:17px 24px;font-size:15px;
+  background:linear-gradient(180deg,#0d4fd6,#0836a0);color:#fff;border:1.5px solid rgba(130,175,255,.75);
+  animation:resglow 2.4s ease-in-out infinite}
+.btn-results:hover{background:linear-gradient(180deg,#1257e8,#0a44c0);border-color:#9cc0ff}
+@keyframes resglow{0%,100%{box-shadow:0 0 10px rgba(59,106,224,.5)}50%{box-shadow:0 0 26px rgba(59,106,224,.9),0 0 48px rgba(59,106,224,.35)}}
 .hero .motto{margin-top:28px;font-style:italic;color:#aab7da;font-size:13.5px;
   text-shadow:0 1px 10px rgba(0,0,0,.6)}
 /* Broadcast-modul: nedräkning som sändningsgrafik */
@@ -536,7 +543,9 @@ footer a:hover{color:var(--gold)}
   .hero p.tagline{font-size:16px}
   .hero p.lede{font-size:14.5px}
   .hero-cta{margin-top:24px;gap:10px;width:100%}
-  .hero-cta .btn{flex:1 1 auto;justify-content:center;padding:13px 16px;font-size:12px}
+  .hero-cta-row{gap:10px}
+  .hero-cta-row .btn{flex:1 1 auto;justify-content:center;padding:12px 14px;font-size:11.5px}
+  .btn-results{padding:15px 18px;font-size:13.5px}
   .kickoff{max-width:100%;margin-top:26px}
   .kickoff .bar{font-size:9.5px;letter-spacing:.1em}
   .kickoff .c b{font-size:26px}
@@ -625,10 +634,12 @@ footer a:hover{color:var(--gold)}
       <p class="tagline" data-en="Where the world meets in the heart of Stockholm." data-sv="Där världen möts i hjärtat av Stockholm.">Where the world meets in the heart of Stockholm.</p>
       <p class="lede" data-en="A grassroots international football tournament uniting the city's cultures on the pitch — 32 nations, five continents, two days of football. 25–26 July 2026 at Östermalms IP." data-sv="En internationell gräsrotsturnering i fotboll som förenar stadens kulturer på planen — 32 nationer, fem kontinenter, två dagar av fotboll. 25–26 juli 2026 på Östermalms IP.">A grassroots international football tournament uniting the city's cultures on the pitch — 32 nations, five continents, two days of football. 25–26 July 2026 at Östermalms IP.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="#register" data-en="Register your team →" data-sv="Anmäl ditt lag →">Register your team →</a>
-        <a class="btn btn-line" href="#format" data-en="Tournament format" data-sv="Turneringsformat">Tournament format</a>
-        <a class="btn btn-gold" href="resultat-2026.html" style="font-size:15px;padding:16px 30px"><span class="live-dot"></span><span data-en="Groups, schedule &amp; results" data-sv="Grupper, schema &amp; resultat">Groups, schedule &amp; results</span></a>
-        <a class="btn btn-line" href="regler/" data-en="Rules" data-sv="Regler">Rules</a>
+        <a class="btn btn-results" href="resultat-2026.html"><span class="live-dot"></span><span data-en="Groups, schedule &amp; results" data-sv="Grupper, schema &amp; resultat">Groups, schedule &amp; results</span></a>
+        <div class="hero-cta-row">
+          <a class="btn btn-gold" href="#register" data-en="Register your team →" data-sv="Anmäl ditt lag →">Register your team →</a>
+          <a class="btn btn-line" href="#format" data-en="Tournament format" data-sv="Turneringsformat">Tournament format</a>
+          <a class="btn btn-line" href="regler/" data-en="Rules" data-sv="Regler">Rules</a>
+        </div>
       </div>
       <div class="kickoff" aria-label="Countdown">
         <div class="bar"><i></i> <span data-en="Kickoff · Matchday 1" data-sv="Avspark · Matchdag 1">Kickoff · Matchday 1</span></div>
