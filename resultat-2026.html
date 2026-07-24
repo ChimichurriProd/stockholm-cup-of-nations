@@ -115,9 +115,9 @@ svg .pitchbtn.sel .halo{opacity:1}
 svg text{font-family:"IBM Plex Mono",monospace;text-transform:uppercase}
 
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.fbtn{font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--dim);border:1px solid var(--line-2);border-radius:8px;background:none;
-  padding:8px 13px;cursor:pointer;transition:.15s}
+.fbtn{font-family:var(--mono);font-weight:600;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);border:1px solid var(--line-2);border-radius:7px;background:none;
+  padding:6px 11px;cursor:pointer;transition:.15s}
 .fbtn:hover{color:var(--text);border-color:var(--gold)}
 .fbtn.sel{background:var(--gold);color:#241a00;border-color:var(--gold)}
 .fbtn.day{font-weight:600}
@@ -129,7 +129,7 @@ svg text{font-family:"IBM Plex Mono",monospace;text-transform:uppercase}
 .combobox{border:1px solid var(--line-2);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.02)}
 .combohead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px 16px;cursor:pointer}
 .combohead .sec-h{margin-bottom:0;flex:1}
-.combohead .chev{font-style:normal;display:inline-block;color:var(--gold);font-size:15px;transition:transform .3s;flex:none}
+.combohead .chev{font-style:normal;display:inline-block;color:var(--gold);font-size:26px;line-height:1;transition:transform .3s;flex:none}
 .combobox.open .combohead .chev{transform:rotate(180deg)}
 .venuebody{padding:0 22px 22px}
 .combobox:not(.open) .venuebody{display:none}
@@ -160,8 +160,15 @@ svg text{font-family:"IBM Plex Mono",monospace;text-transform:uppercase}
 .timehead .tt{font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.06em;color:var(--gold-hi)}
 .timehead .tc{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-weight:600;font-size:10px;
   letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.timehead .chev{font-style:normal;display:inline-block;color:var(--gold);transition:transform .3s}
+.timehead .chev{font-style:normal;display:inline-block;color:var(--gold);font-size:21px;line-height:1;transition:transform .3s}
 .timegroup.open .timehead .chev{transform:rotate(180deg)}
+/* mini-flaggor visas bara när timgruppen är kollapsad */
+.timegroup.open .timehead .tpreview{display:none}
+/* pitch-hover: gruppkort som spelar på planen får en guldram animerad in */
+.gcard{transition:box-shadow .3s ease, transform .3s ease}
+@keyframes goldframe{from{box-shadow:0 0 0 0 rgba(244,194,13,0)}to{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(244,194,13,.4)}}
+.gcard.pitch-hl{animation:goldframe .35s ease forwards;transform:translateY(-2px)}
+.filtoggle .chev{font-size:18px!important;line-height:1}
 .timebody{display:flex;flex-direction:column;gap:8px;padding:12px}
 .timegroup:not(.open) .timebody{display:none}
 /* mini-flaggor (förhandsvisning av matcherna även i kollapsat läge) */
@@ -175,7 +182,7 @@ svg text{font-family:"IBM Plex Mono",monospace;text-transform:uppercase}
 .timegroup.alt .timehead{background:rgba(11,70,196,.11)}
 .timegroup.alt .timehead:hover{background:rgba(11,70,196,.17)}
 /* öppna alla / stäng alla */
-.schedtools{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.schedtools{display:flex;gap:8px;justify-content:flex-end;margin:2px 0 12px}
 .ftiny{font-family:var(--mono);font-weight:600;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
   color:var(--dim);border:1px solid var(--line-2);border-radius:7px;background:none;padding:6px 11px;cursor:pointer;transition:.15s}
 .ftiny:hover{color:var(--gold);border-color:var(--gold)}
@@ -340,8 +347,8 @@ footer{border-top:1px solid var(--line);padding:20px 26px;text-align:center;marg
   <!-- ============ ARENAN & SPELSCHEMAT ============ -->
   <section>
     <div class="wrap">
-      <div class="combobox open" id="venueBox">
-      <div class="combohead" id="venueToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="venueBody">
+      <div class="combobox" id="venueBox">
+      <div class="combohead" id="venueToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="venueBody">
       <div class="sec-h">
         <span class="kicker">Östermalms IP</span>
         <h2 data-en="The <span class='foil'>groups.</span>" data-sv="<span class='foil'>Grupperna.</span>">The <span class="foil">groups.</span></h2>
@@ -465,8 +472,8 @@ footer{border-top:1px solid var(--line);padding:20px 26px;text-align:center;marg
   <!-- ============ SPELSCHEMA ============ -->
   <section id="schedSec" hidden>
     <div class="wrap">
-      <div class="combobox open" id="schedBox">
-      <div class="combohead" id="schedToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="schedBody">
+      <div class="combobox" id="schedBox">
+      <div class="combohead" id="schedToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="schedBody">
       <div class="sec-h">
         <span class="kicker" data-en="Fixtures &amp; results" data-sv="Matcher &amp; resultat">Matcher &amp; resultat</span>
         <h2 data-en="The <span class='foil'>schedule.</span>" data-sv="<span class='foil'>Spelschemat.</span>">The <span class="foil">schedule.</span></h2>
@@ -484,8 +491,8 @@ footer{border-top:1px solid var(--line);padding:20px 26px;text-align:center;marg
   <!-- ============ SLUTSPEL ============ -->
   <section id="koSec" hidden>
     <div class="wrap">
-      <div class="combobox open" id="koBox">
-      <div class="combohead" id="koToggle" role="button" tabindex="0" aria-expanded="true" aria-controls="koBody">
+      <div class="combobox" id="koBox">
+      <div class="combohead" id="koToggle" role="button" tabindex="0" aria-expanded="false" aria-controls="koBody">
       <div class="sec-h">
         <span class="kicker" data-en="Knockout · Sunday 26 July" data-sv="Slutspel · Söndag 26 juli">Slutspel · Söndag 26 juli</span>
         <h2 data-en="Road to the <span class='foil'>final.</span>" data-sv="Vägen till <span class='foil'>finalen.</span>">Road to the <span class="foil">final.</span></h2>
@@ -607,7 +614,7 @@ function renderSide(){
       const rows=computeStandings(TEAMS.filter(t=>t.group_name===g));
       const pitches=[...new Set(MATCHES.filter(m=>m.stage==='group'&&m.group_name===g&&m.pitch).map(m=>PITCH_LETTER[m.pitch]).filter(Boolean))].sort();
       const pj=pitches.length?'<span class="gpitch">'+(l==='sv'?'Plan ':'Pitch ')+'<b>'+pitches.join('</b> <b>')+'</b></span>':'';
-      return '<div class="gcard"><div class="gtop"><span>'+(l==='sv'?'Grupp ':'Group ')+g+'</span>'+pj+'</div>'+
+      return '<div class="gcard" data-group="'+g+'"><div class="gtop"><span>'+(l==='sv'?'Grupp ':'Group ')+g+'</span>'+pj+'</div>'+
         '<table><thead><tr>'+hdr.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
         rows.map((r,i)=>'<tr'+(i<2?' class="q"':'')+'><td>'+tflag(r.team)+' '+tname(r.team)+'</td>'+
           '<td>'+r.P+'</td><td>'+r.GF+'–'+r.GA+'</td><td>'+r.Pts+'</td></tr>').join('')+
@@ -648,10 +655,10 @@ function renderSched(){
   ['A','B','C','D','E','F','G','H'].forEach(g=>{
     html+='<button class="fbtn grp'+(groupFilter===g?' sel':'')+'" data-group="'+g+'">GRP '+g+'</button>';
   });
-  html+='</div><div class="schedtools">'+
+  html+='</div></div></div><div class="schedtools">'+
     '<button type="button" class="ftiny" data-all="open">'+(l==='sv'?'Öppna alla':'Expand all')+'</button>'+
     '<button type="button" class="ftiny" data-all="close">'+(l==='sv'?'Stäng alla':'Collapse all')+'</button>'+
-    '</div></div></div><div class="sched">';
+    '</div><div class="sched">';
   const rows=sched
     .filter(m=>m.sched_date===dayFilter)
     .filter(m=>pitchFilter==null||PITCH_LETTER[m.pitch]===pitchFilter)
@@ -765,6 +772,11 @@ document.querySelectorAll('svg .pitchbtn').forEach(g=>{
     const sec=document.getElementById('schedSec');
     if(!sec.hidden) sec.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  // hover: markera gruppkorten som spelar på planen med animerad guldram
+  const groupsOnPitch=()=>[...new Set(MATCHES.filter(m=>m.stage==='group'&&PITCH_LETTER[m.pitch]===g.dataset.pitch).map(m=>m.group_name).filter(Boolean))];
+  const clearHl=()=>document.querySelectorAll('#sideArea .gcard.pitch-hl').forEach(c=>c.classList.remove('pitch-hl'));
+  g.addEventListener('mouseenter',()=>{ clearHl(); groupsOnPitch().forEach(gr=>{ const c=document.querySelector('#sideArea .gcard[data-group="'+gr+'"]'); if(c) c.classList.add('pitch-hl'); }); });
+  g.addEventListener('mouseleave',clearHl);
 });
 
 /* ---------- Tabeller ---------- */
