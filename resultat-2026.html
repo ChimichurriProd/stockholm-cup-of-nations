@@ -261,21 +261,32 @@ svg text{font-family:"IBM Plex Mono",monospace;text-transform:uppercase}
 .gcard td:last-child{font-family:var(--mono);font-weight:600;color:var(--gold)}
 .gcard tbody tr.q{background:rgba(244,194,13,.07)}
 
-/* ---------- Slutspelsträd ---------- */
-.ko-grid{display:flex;gap:0;align-items:stretch;overflow-x:auto;padding:4px 2px 16px}
-.round{flex:1 0 174px;display:flex;flex-direction:column}
-.round h4{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:14px}
-.round-body{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:14px;position:relative;padding:0 11px}
-.match{position:relative;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:14px;background:rgba(7,18,51,.55);transition:border-color .2s}
-.match:hover{border-color:var(--line-2)}
-/* kopplingslinjer mellan ronderna */
-.round:not(:last-child) .round-body .match::after{content:"";position:absolute;top:50%;right:-11px;width:12px;height:2px;background:var(--line-2)}
-.round:not(:first-child) .round-body .match::before{content:"";position:absolute;top:50%;left:-11px;width:12px;height:2px;background:var(--line-2)}
-/* finalen framhävd */
-.round:last-child .round-body .match{border-color:var(--gold);box-shadow:0 0 22px rgba(244,194,13,.22)}
-.match .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+/* ---------- Slutspelsträd (pampigt bracket) ---------- */
+.ko-grid{display:flex;gap:25px;align-items:stretch;overflow-x:auto;padding:8px 4px 22px}
+.round{flex:1 0 178px;display:flex;flex-direction:column;position:relative}
+.round h4{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:16px}
+.round-body{flex:1;display:flex;flex-direction:column;justify-content:center}
+.mcell{flex:1 1 0;display:flex;align-items:center;position:relative}
+.match{position:relative;width:100%;border:1px solid var(--line-2);border-radius:12px;padding:11px 13px;font-size:14px;
+  background:linear-gradient(180deg,rgba(11,35,107,.4),rgba(7,18,51,.62));transition:border-color .2s,box-shadow .2s}
+.match:hover{border-color:var(--gold-deep)}
+/* eleganta guld-kopplingslinjer: vertikal spine per par + horisontell in i nästa rond */
+.round:not(:last-child) .mcell:nth-child(odd)::after{content:"";position:absolute;right:-1px;top:50%;bottom:0;width:2px;background:var(--gold-deep);opacity:.65}
+.round:not(:last-child) .mcell:nth-child(even)::after{content:"";position:absolute;right:-1px;top:0;bottom:50%;width:2px;background:var(--gold-deep);opacity:.65}
+.round:not(:first-child) .mcell::before{content:"";position:absolute;right:100%;top:50%;width:26px;height:2px;background:var(--gold-deep);opacity:.65;transform:translateY(-1px)}
+/* ── Finalen: pampig final med trofé + guldram + glöd ── */
+.round-final{flex:1 0 214px}
+.round-final .mcell{position:relative}
+.ko-trophy{position:absolute;left:0;right:0;bottom:100%;margin-bottom:16px;text-align:center;font-size:48px;line-height:1;
+  filter:drop-shadow(0 0 20px rgba(244,194,13,.7));animation:trophyfloat 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes trophyfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.round-final .match{border:2px solid var(--gold);padding:15px 16px;
+  background:linear-gradient(180deg,rgba(244,194,13,.15),rgba(11,35,107,.55));
+  box-shadow:0 0 46px rgba(244,194,13,.34)}
+.round-final .match .meta{color:var(--gold-hi)}
+.match .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-weight:600;font-size:10.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:6px}
 .match .t{display:flex;justify-content:space-between;gap:10px;color:var(--dim);padding:2px 0}
 .match .t span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .match .t .sc{font-family:var(--mono);font-weight:600;color:#c2cdea}
@@ -820,10 +831,10 @@ function renderKO(){
       const aw=played&&(m.away_score>m.home_score||(m.home_score===m.away_score&&m.away_pens>m.home_pens));
       const pens=(played&&m.home_score===m.away_score&&m.home_pens!=null)
         ? '<div class="pens">'+(l==='sv'?'straffar ':'pens ')+m.home_pens+'–'+m.away_pens+'</div>':'';
-      return '<div class="match">'+
+      return '<div class="mcell">'+(st==='F'?'<div class="ko-trophy" aria-hidden="true">🏆</div>':'')+'<div class="match">'+
         '<div class="meta"><span>'+(m.sched_time||'')+'</span><span>'+(m.pitch?(l==='sv'?'Plan ':'P. ')+PITCH_LETTER[m.pitch]:'')+'</span></div>'+
         '<div class="t'+(hw?' win':'')+'"><span>'+(h?tflag(h)+' '+tname(h):srcText(m.home_src,l))+'</span><span class="sc">'+(played?m.home_score:'–')+'</span></div>'+
-        '<div class="t'+(aw?' win':'')+'"><span>'+(a?tflag(a)+' '+tname(a):srcText(m.away_src,l))+'</span><span class="sc">'+(played?m.away_score:'–')+'</span></div>'+pens+'</div>';
+        '<div class="t'+(aw?' win':'')+'"><span>'+(a?tflag(a)+' '+tname(a):srcText(m.away_src,l))+'</span><span class="sc">'+(played?m.away_score:'–')+'</span></div>'+pens+'</div></div>';
     }).join('');
     let champ='';
     if(st==='F'){
@@ -833,7 +844,7 @@ function renderKO(){
           const w=teamById(wid);
           if(w) champ='<div class="champ-line">🏆 '+(l==='sv'?'Mästare':'Champion')+': '+tname(w)+'</div>'; } }
     }
-    return '<div class="round"><h4>'+ROUND_HEAD[st][l==='sv'?1:0]+'</h4><div class="round-body">'+ms+'</div>'+champ+'</div>';
+    return '<div class="round'+(st==='F'?' round-final':'')+'"><h4>'+ROUND_HEAD[st][l==='sv'?1:0]+'</h4><div class="round-body">'+ms+'</div>'+champ+'</div>';
   }).join('');
 }
 /* ---------- Nedräkning (låst läge) ---------- */
