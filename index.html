@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Stockholm Cup of Nations 2026</title>
+<title>Stockholm Cup of Nations</title>
 <link rel="icon" href="img/cup-of-nations-logo.png" />
-<meta name="description" content="Stockholm Cup of Nations 2026 — en internationell gräsrotsturnering i fotboll, 25–26 juli 2026 på Östermalms IP. 32 nationer, fem kontinenter, två dagar av fotboll." />
-<meta property="og:title" content="Stockholm Cup of Nations 2026" />
-<meta property="og:description" content="Där världen möts i hjärtat av Stockholm. 25–26 juli 2026, Östermalms IP — 32 nationer, fem kontinenter." />
+<meta name="description" content="Stockholm Cup of Nations — en internationell gräsrotsturnering i fotboll i hjärtat av Stockholm. Fem upplagor sedan 2022, 55 nationer, fem kontinenter. Nästa upplaga sommaren 2027." />
+<meta property="og:title" content="Stockholm Cup of Nations" />
+<meta property="og:description" content="Där världen möts i hjärtat av Stockholm. Fem upplagor sedan 2022, 55 nationer — nästa upplaga sommaren 2027." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://www.stockholmcupofnations.eu/img/hero-vm.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -190,6 +190,8 @@ a.locked{opacity:.55;cursor:not-allowed}
 .kickoff .meta{padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);
   font-size:10.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
 .kickoff .meta b{color:var(--gold);font-weight:600}
+.hero-status{margin:30px auto 0;font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold-hi)}
 /* Flaggticker längst ner i hero */
 .ticker{position:relative;z-index:3;border-top:1px solid var(--line);background:rgba(4,11,32,.6);
   backdrop-filter:blur(8px);overflow:hidden;padding:16px 0;
@@ -197,6 +199,8 @@ a.locked{opacity:.55;cursor:not-allowed}
           mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .ticker-track{display:flex;gap:34px;width:max-content;animation:tick 55s linear infinite;align-items:center}
 .ticker:hover .ticker-track{animation-play-state:paused}
+/* 55 nationer i bandet (tidigare 32) → längre varv så farten är densamma */
+.ticker-track{animation-duration:95s}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .ticker .t{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
   font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
@@ -252,6 +256,8 @@ section[id]{scroll-margin-top:90px}
 .regfull{display:block;margin:4px 0 22px;padding:14px 18px;border:1px solid rgba(240,72,77,.5);
   border-radius:12px;background:rgba(240,72,77,.09);color:#ffd7d9;font-size:15px;max-width:470px;line-height:1.5}
 .regfull b{color:#ff5c61;font-weight:700}
+.regfull.soon{border-color:rgba(244,194,13,.5);background:rgba(244,194,13,.08);color:var(--gold-hi)}
+.regfull.soon b{color:var(--gold)}
 
 /* Flaggväggen — The 32 */
 .the32{background:radial-gradient(900px 500px at 85% 0%,rgba(11,70,196,.14),transparent 65%)}
@@ -330,7 +336,7 @@ section[id]{scroll-margin-top:90px}
   letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
 /* ============================== ROLL OF HONOUR + ARKIV ============================== */
-.honour-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.honour-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .plaque{position:relative;border-radius:14px;padding:30px 24px 58px;overflow:hidden;text-align:left;
   background:linear-gradient(170deg,#0b1740,var(--night-2) 80%);border:1px solid var(--line-2);
   transition:transform .25s,border-color .25s;cursor:pointer;width:100%;color:var(--text);font-family:inherit}
@@ -594,18 +600,15 @@ footer a:hover{color:var(--gold)}
   <div class="wrap nav-inner">
     <a class="brand" href="#top">
       <img src="img/cup-of-nations-logo.png" alt="" />
-      <b>STOCKHOLM CUP OF NATIONS<small>2026 · ÖSTERMALMS IP</small></b>
+      <b>STOCKHOLM CUP OF NATIONS</b>
     </a>
     <nav class="links" id="navLinks">
-      <a href="#groups" class="js-groups-link" data-en="Groups" data-sv="Grupper" hidden>Groups</a>
       <a href="#format" data-en="Format" data-sv="Format">Format</a>
-      <a href="#nations" data-en="The 32" data-sv="De 32">The 32</a>
-      <a href="resultat-2026.html" data-en="Results" data-sv="Resultat">Results</a>
+      <a href="#honour" data-en="Champions &amp; Archive" data-sv="Mästare &amp; arkiv">Champions &amp; Archive</a>
+      <a href="#alltime" data-en="Nations" data-sv="Nationer">Nations</a>
       <a href="regler/" data-en="Rules" data-sv="Regler">Rules</a>
-      <a href="#register" data-en="Register" data-sv="Anmälan">Register</a>
       <a href="#about" data-en="About" data-sv="Om oss">About</a>
-      <a href="#honour" data-en="Champions" data-sv="Mästare">Champions</a>
-      <a class="btn btn-gold nav-cta" href="#register" data-en="Fully booked · Contact" data-sv="Fullbokat · Kontakt">Fully booked · Contact</a>
+      <a class="btn btn-gold nav-cta" href="#register" data-en="Register" data-sv="Anmälan">Register</a>
     </nav>
     <div class="lang" id="langBtn" role="group" aria-label="Language / Språk">
       <span class="lng" data-set="en"><img class="flagimg" src="img/flags/svg/gb.svg" alt=""> EN</span>
@@ -622,7 +625,6 @@ footer a:hover{color:var(--gold)}
   <div class="hero-grain"></div>
   <div class="hero-inner">
     <div class="hero-center">
-      <span class="badge-chip" data-en="The Original · 5th Edition" data-sv="Originalet · 5:e upplagan">The Original · 5th Edition</span>
       <div class="crest-stage"><div class="crest-spinner" id="crestSpinner">
         <img class="hero-crest" src="img/cup-of-nations-logo.png" alt="Stockholm Cup of Nations" />
         <img class="hero-crest back" src="img/cup-of-nations-logo.png" alt="" aria-hidden="true" />
@@ -632,50 +634,27 @@ footer a:hover{color:var(--gold)}
         <span class="row foil">Cup of Nations</span>
       </h1>
       <p class="tagline" data-en="Where the world meets in the heart of Stockholm." data-sv="Där världen möts i hjärtat av Stockholm.">Where the world meets in the heart of Stockholm.</p>
-      <p class="lede" data-en="A grassroots international football tournament uniting the city's cultures on the pitch — 32 nations, five continents, two days of football. 25–26 July 2026 at Östermalms IP." data-sv="En internationell gräsrotsturnering i fotboll som förenar stadens kulturer på planen — 32 nationer, fem kontinenter, två dagar av fotboll. 25–26 juli 2026 på Östermalms IP.">A grassroots international football tournament uniting the city's cultures on the pitch — 32 nations, five continents, two days of football. 25–26 July 2026 at Östermalms IP.</p>
+      <p class="lede" data-en="A grassroots international football tournament uniting the city's cultures on the pitch — players with roots from all over the world, competing under their national flags." data-sv="En internationell gräsrotsturnering i fotboll som förenar stadens kulturer på planen — spelare med rötter från hela världen som tävlar under sina nationsflaggor.">A grassroots international football tournament uniting the city's cultures on the pitch — players with roots from all over the world, competing under their national flags.</p>
       <div class="hero-cta">
-        <a class="btn btn-results" href="resultat-2026.html"><span class="live-dot"></span><span data-en="Groups, schedule &amp; results" data-sv="Grupper, schema &amp; resultat">Groups, schedule &amp; results</span></a>
         <div class="hero-cta-row">
-          <a class="btn btn-gold" href="#register" data-en="Fully booked · contact us" data-sv="Fullbokat · kontakta oss">Fully booked · contact us</a>
+          <a class="btn btn-gold" href="#register" data-en="Join the waitlist" data-sv="Ställ dig på väntelistan">Join the waitlist</a>
           <a class="btn btn-line" href="#format" data-en="Tournament format" data-sv="Turneringsformat">Tournament format</a>
-          <a class="btn btn-line" href="regler/" data-en="Rules" data-sv="Regler">Rules</a>
+          <a class="btn btn-line" href="#honour" data-en="Champions &amp; archive" data-sv="Mästare &amp; arkiv">Champions &amp; archive</a>
         </div>
       </div>
-      <div class="kickoff" aria-label="Countdown">
-        <div class="bar"><i></i> <span data-en="Kickoff · Matchday 1" data-sv="Avspark · Matchdag 1">Kickoff · Matchday 1</span></div>
-        <div class="cells">
-          <div class="c"><b id="cd-d">–</b><span data-en="Days" data-sv="Dagar">Days</span></div>
-          <div class="c"><b id="cd-h">–</b><span data-en="Hrs" data-sv="Tim">Hrs</span></div>
-          <div class="c"><b id="cd-m">–</b><span>Min</span></div>
-          <div class="c"><b id="cd-s">–</b><span data-en="Sec" data-sv="Sek">Sec</span></div>
-        </div>
-        <div class="meta"><a href="resultat-2026.html" style="color:inherit;text-decoration:none" data-en="Groups drawn — <b style='color:var(--gold-hi)'>results &amp; schedule →</b>" data-sv="Grupperna lottade — <b style='color:var(--gold-hi)'>resultat &amp; spelschema →</b>">Groups drawn — <b style="color:var(--gold-hi)">results &amp; schedule →</b></a></div>
-      </div>
+      <p class="hero-status" data-en="5 editions completed (2022–2026) · Next edition coming soon" data-sv="5 upplagor spelade (2022–2026) · Nästa upplaga kommer snart">5 editions completed (2022–2026) · Next edition coming soon</p>
       <p class="motto">"Only Football. No Politics. Respect the Game."</p>
     </div>
   </div>
   <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 </div>
 
-<!-- ============================== GRUPPERNA (live · syns kl 00:00 · placerad direkt under avspark-countern) ============================== -->
-<section class="the32" id="groups" hidden>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker" data-en="Group draw 2026" data-sv="Gruppdragningen 2026">Group draw 2026</span>
-      <h2 data-en="The <span class='foil'>groups</span>" data-sv="<span class='foil'>Grupperna</span>">The <span class="foil">groups</span></h2>
-      <p data-en="32 nations in eight groups of four — the top two in each group advance to Sunday's knockout." data-sv="32 nationer i åtta grupper om fyra — de två bästa i varje grupp går vidare till söndagens slutspel.">32 nations in eight groups of four — the top two in each group advance to Sunday's knockout.</p>
-    </div>
-    <div class="ed-groups" id="homeGroups"></div>
-    <div class="rv" style="text-align:center;margin-top:30px"><a class="btn btn-gold" href="resultat-2026.html" style="font-size:15px;padding:15px 30px" data-en="Full standings &amp; schedule →" data-sv="Full tabell &amp; spelschema →">Full standings &amp; schedule →</a></div>
-  </div>
-</section>
-
 <!-- ============================== STATS ============================== -->
 <section class="stats" style="padding:0">
   <div class="grid">
-    <div class="stat rv"><b class="foil">32</b><span data-en="Nations in 2026" data-sv="Nationer 2026">Nations in 2026</span></div>
+    <div class="stat rv"><b class="foil">55</b><span data-en="Nations since 2022" data-sv="Nationer sedan 2022">Nations since 2022</span></div>
     <div class="stat rv d1"><b class="foil">05</b><span data-en="Continents represented" data-sv="Kontinenter representerade">Continents represented</span></div>
-    <div class="stat rv d2"><b class="foil">04</b><span data-en="Editions since 2022" data-sv="Upplagor sedan 2022">Editions since 2022</span></div>
+    <div class="stat rv d2"><b class="foil">05</b><span data-en="Editions since 2022" data-sv="Upplagor sedan 2022">Editions since 2022</span></div>
     <div class="stat rv d3"><b class="foil">01</b><span data-en="Talent to a pro academy ✱" data-sv="Talang till en proffsakademi ✱">Talent to a pro academy ✱</span></div>
   </div>
 </section>
@@ -686,13 +665,13 @@ footer a:hover{color:var(--gold)}
     <div class="sec-head rv">
       <span class="kicker" data-en="How it works" data-sv="Så funkar det">How it works</span>
       <h2 data-en="The <span class='foil'>format.</span>" data-sv="<span class='foil'>Formatet.</span>">The <span class="foil">format.</span></h2>
-      <p data-en="Fast, non-stop 7-a-side football at Östermalms IP — 25-minute matches, group stage on Saturday, knockout all the way to the final on Sunday. Max 16 players per squad. Free entry for spectators." data-sv="Snabb 7-mot-7-fotboll utan uppehåll på Östermalms IP — 25-minutersmatcher, gruppspel på lördagen, slutspel hela vägen till final på söndagen. Max 16 spelare per trupp. Fri entré för publik.">Fast, non-stop 7-a-side football at Östermalms IP — 25-minute matches, group stage on Saturday, knockout all the way to the final on Sunday. Max 16 players per squad. Free entry for spectators.</p>
+      <p data-en="Fast, non-stop 7-a-side football — 25-minute matches, a group stage followed by knockout all the way to the final. Max 16 players per squad. Free entry for spectators." data-sv="Snabb 7-mot-7-fotboll utan uppehåll — 25-minutersmatcher, gruppspel följt av slutspel hela vägen till final. Max 16 spelare per trupp. Fri entré för publik.">Fast, non-stop 7-a-side football — 25-minute matches, a group stage followed by knockout all the way to the final. Max 16 players per squad. Free entry for spectators.</p>
     </div>
     <div class="days">
       <article class="day rv">
-        <div class="md" data-en="Matchday 01 · Saturday 25 July" data-sv="Matchdag 01 · Lördag 25 juli">Matchday 01 · Saturday 25 July</div>
+        <div class="md" data-en="Stage 01" data-sv="Steg 01">Stage 01</div>
         <h3 data-en="Group stage" data-sv="Gruppspel">Group stage</h3>
-        <p data-en="All 32 nations in eight groups of four. The top two in every group advance to Sunday's knockout." data-sv="Alla 32 nationer i åtta grupper om fyra. De två bästa i varje grupp går vidare till söndagens slutspel.">All 32 nations in eight groups of four. The top two in every group advance to Sunday's knockout.</p>
+        <p data-en="All 32 nations in eight groups of four. The top two in every group advance to the knockout." data-sv="Alla 32 nationer i åtta grupper om fyra. De två bästa i varje grupp går vidare till slutspelet.">All 32 nations in eight groups of four. The top two in every group advance to the knockout.</p>
         <div class="specs">
           <i data-en="48 matches" data-sv="48 matcher">48 matches</i>
           <i data-en="4 pitches" data-sv="4 planer">4 pitches</i>
@@ -702,7 +681,7 @@ footer a:hover{color:var(--gold)}
         <div class="num">01</div>
       </article>
       <article class="day rv d1">
-        <div class="md" data-en="Matchday 02 · Sunday 26 July" data-sv="Matchdag 02 · Söndag 26 juli">Matchday 02 · Sunday 26 July</div>
+        <div class="md" data-en="Stage 02" data-sv="Steg 02">Stage 02</div>
         <h3 data-en="Knockout → Final" data-sv="Slutspel → Final">Knockout → Final</h3>
         <p data-en="Single elimination: Round of 16, quarter-finals, semi-finals — and one nation lifts the cup." data-sv="Utslagsspel: åttondelsfinal, kvartsfinal, semifinal — och en nation lyfter bucklan.">Single elimination: Round of 16, quarter-finals, semi-finals — and one nation lifts the cup.</p>
         <div class="specs">
@@ -715,21 +694,7 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px">
       <a class="btn btn-line" href="regler/" data-en="📋 Rules" data-sv="📋 Regler">📋 Rules</a>
-      <a class="btn btn-line" href="resultat-2026.html" data-en="Results &amp; schedule →" data-sv="Resultat &amp; spelschema →">Results &amp; schedule →</a>
     </div>
-  </div>
-</section>
-
-<!-- ============================== THE 32 ============================== -->
-<section class="the32" id="nations">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="kicker" data-en="Line-up 2026" data-sv="Laguppställning 2026">Line-up 2026</span>
-      <h2 data-en="The <span class='foil'>32</span>" data-sv="De <span class='foil'>32</span>">The <span class="foil">32</span></h2>
-      <p data-en="Every nation is represented by players with roots from all over the world — all living in and around Stockholm." data-sv="Varje nation representeras av spelare med rötter från hela världen — alla bosatta i och kring Stockholm.">Every nation is represented by players with roots from all over the world — all living in and around Stockholm.</p>
-    </div>
-    <div class="nations-grid" id="nationsGrid"></div>
-    <div class="n32-note rv" data-en="All 32 nations confirmed." data-sv="Alla 32 nationer klara.">All 32 nations confirmed.</div>
   </div>
 </section>
 
@@ -737,21 +702,21 @@ footer a:hover{color:var(--gold)}
 <section class="reg" id="register">
   <div class="wrap reg-grid">
     <div class="rv">
-      <span class="kicker" data-en="Registration 2026" data-sv="Anmälan 2026">Registration 2026</span>
+      <span class="kicker" data-en="Team registration · 6th edition" data-sv="Laganmälan · 6:e upplagan">Team registration · 6th edition</span>
       <h2 style="font-family:var(--disp);font-weight:900;font-stretch:116%;text-transform:uppercase;font-size:clamp(30px,3.8vw,48px);line-height:.98;margin:16px 0 12px" data-en="Register<br><span class='foil'>your nation.</span>" data-sv="Anmäl<br><span class='foil'>din nation.</span>">Register<br><span class="foil">your nation.</span></h2>
-      <div class="regfull" data-en="🔴 <b>Fully booked</b> — all 32 spots for 2026 are taken. Thanks for the huge interest — see you at Östermalms IP!" data-sv="🔴 <b>Fullbokat</b> — alla 32 platser för 2026 är tagna. Tack för det enorma intresset — vi ses på Östermalms IP!">🔴 <b>Fully booked</b> — all 32 spots for 2026 are taken.</div>
+      <div class="regfull soon" data-en="🟡 <b>Opening soon</b> — registration for the 6th edition (summer 2027) opens in early 2027. Join the waitlist or contact us and we'll reach out first." data-sv="🟡 <b>Öppnar snart</b> — anmälan till den 6:e upplagan (sommaren 2027) öppnar i början av 2027. Ställ dig på väntelistan eller kontakta oss så hör vi av oss först.">🟡 <b>Opening soon</b> — registration for the 6th edition (summer 2027) opens in early 2027. Join the waitlist or contact us and we'll reach out first.</div>
       <ul>
         <li><span class="tick">✓</span><div data-en="<b>7 v 7 format</b> — max 16 players per squad" data-sv="<b>7 mot 7</b> — max 16 spelare per lag"><b>7 v 7 format</b> — max 16 players per squad</div></li>
         <li><span class="tick">✓</span><div data-en="<b>Group stage + knockout</b> — 8 groups of 4, then Round of 16 to the Final" data-sv="<b>Gruppspel + slutspel</b> — 8 grupper om 4, sedan åttondelsfinal till final"><b>Group stage + knockout</b> — 8 groups of 4, then Round of 16 to the Final</div></li>
-        <li><span class="tick">✓</span><div data-en="<b>Confirmation by email</b> with fee &amp; line-up instructions" data-sv="<b>Bekräftelse via e-post</b> med avgift &amp; laguppställning"><b>Confirmation by email</b> with fee &amp; line-up instructions</div></li>
+        <li><span class="tick">✓</span><div data-en="<b>Waitlist teams hear first</b> when registration opens" data-sv="<b>Väntelistan får besked först</b> när anmälan öppnar"><b>Waitlist teams hear first</b> when registration opens</b> with fee &amp; line-up instructions</div></li>
         <li><span class="tick">✓</span><div data-en="<b>Trophies, medals &amp; bragging rights</b> for the champion nation" data-sv="<b>Pokaler, medaljer &amp; ära</b> till vinnarnationen"><b>Trophies, medals &amp; bragging rights</b> for the champion nation</div></li>
       </ul>
       <a href="https://api.whatsapp.com/send?phone=46722012733" target="_blank" rel="noopener" class="btn btn-line" data-en="💬 Questions? WhatsApp us" data-sv="💬 Frågor? Skriv på WhatsApp">💬 Questions? WhatsApp us</a>
     </div>
 
     <form class="reg-form rv d1" id="regForm">
-      <h3 data-en="Team registration" data-sv="Laganmälan">Team registration</h3>
-      <p class="sub" data-en="Registration closed · tournament full" data-sv="Anmälan stängd · turneringen fullbokad">Registration closed · tournament full</p>
+      <h3 data-en="Join the waitlist" data-sv="Väntelista">Join the waitlist</h3>
+      <p class="sub" data-en="Registration opening soon · 6th edition, summer 2027" data-sv="Anmälan öppnar snart · 6:e upplagan, sommaren 2027">Registration opening soon · 6th edition, summer 2027</p>
       <label data-en="Team / Nation" data-sv="Lag / Nation">Team / Nation</label>
       <input type="text" name="team" data-en-ph="e.g. Team Brazil" data-sv-ph="t.ex. Lag Brasilien" placeholder="e.g. Team Brazil" required />
       <label data-en="Contact person" data-sv="Kontaktperson">Contact person</label>
@@ -760,8 +725,8 @@ footer a:hover{color:var(--gold)}
       <input type="email" name="email" data-en-ph="you@email.com" data-sv-ph="du@epost.se" placeholder="you@email.com" required />
       <label data-en="Phone" data-sv="Telefon">Phone</label>
       <input type="tel" name="phone" placeholder="+46 ..." required />
-      <button class="btn btn-gold" type="submit" data-en="Submit registration →" data-sv="Skicka anmälan →">Submit registration →</button>
-      <p class="fine" data-en="Your registration is emailed directly to <b>info@stockholmcupofnations.eu</b>. You can also email us yourself at <a href='mailto:info@stockholmcupofnations.eu'>info@stockholmcupofnations.eu</a>." data-sv="Din anmälan mejlas direkt till <b>info@stockholmcupofnations.eu</b>. Du kan också mejla oss själv på <a href='mailto:info@stockholmcupofnations.eu'>info@stockholmcupofnations.eu</a>.">Your registration is emailed directly to <b>info@stockholmcupofnations.eu</b>. You can also email us yourself at <a href="mailto:info@stockholmcupofnations.eu">info@stockholmcupofnations.eu</a>.</p>
+      <button class="btn btn-gold" type="submit" data-en="Join the waitlist →" data-sv="Ställ dig på väntelistan →">Join the waitlist →</button>
+      <p class="fine" data-en="Your details are emailed directly to <b>info@stockholmcupofnations.eu</b>. You can also email us yourself at <a href='mailto:info@stockholmcupofnations.eu'>info@stockholmcupofnations.eu</a>." data-sv="Dina uppgifter mejlas direkt till <b>info@stockholmcupofnations.eu</b>. Du kan också mejla oss själv på <a href='mailto:info@stockholmcupofnations.eu'>info@stockholmcupofnations.eu</a>.">Your details are emailed directly to <b>info@stockholmcupofnations.eu</b>. You can also email us yourself at <a href="mailto:info@stockholmcupofnations.eu">info@stockholmcupofnations.eu</a>.</p>
     </form>
   </div>
 </section>
@@ -778,14 +743,14 @@ footer a:hover{color:var(--gold)}
         <div class="org-badge">
           <img loading="lazy" src="img/academy-logo.png" alt="Stockholm United Sport Academy" />
           <div>
-            <span data-en="Organiser" data-sv="Arrangör">Organiser</span>
-            <b>Stockholm United Sport Academy</b>
+            <span data-en="Founded by" data-sv="Grundad av">Founded by</span>
+            <b>Stockholm United Sport Academy (2022–2026)</b>
           </div>
         </div>
         <p class="story lead" data-en="Welcome to a tournament where community, diversity and the joy of football take centre stage. Stockholm Cup of Nations is more than a football tournament — it's a tribute to Stockholm's unique multicultural spirit." data-sv="Välkommen till en turnering där gemenskap, mångfald och fotbollsglädje står i fokus. Stockholm Cup of Nations är mer än bara en fotbollsturnering – det är en hyllning till Stockholms unika mångkulturella anda.">Welcome to a tournament where community, diversity and the joy of football take centre stage. Stockholm Cup of Nations is more than a football tournament — it's a tribute to Stockholm's unique multicultural spirit.</p>
         <p class="story" data-en="Created by Stockholm United Sport Academy and founded in October 2022, our vision is to unite cultures and nations through the universal language of football — a prestigious annual cup where players with roots from all over the world compete under their national flags." data-sv="Skapat av Stockholm United Sport Academy och grundat i oktober 2022 är vår vision att förena kulturer och nationer genom fotbollens universella språk – en prestigefylld årlig cup där spelare med rötter från hela världen tävlar under sina nationsflaggor.">Created by Stockholm United Sport Academy and founded in October 2022, our vision is to unite cultures and nations through the universal language of football — a prestigious annual cup where players with roots from all over the world compete under their national flags.</p>
         <div class="hl-cards">
-          <div class="hl-card"><img loading="lazy" src="img/maria-makar.png" alt="Maria Makar" /><div><h4>Maria Makar</h4><p data-en="Our Swedish referee has officiated the finals since 2023 with great experience and professionalism." data-sv="Vår svenska domare har dömt finalerna sedan 2023 med stor erfarenhet och professionalism.">Our Swedish referee has officiated the finals since 2023 with great experience and professionalism.</p></div></div>
+          <div class="hl-card"><img loading="lazy" src="img/maria-makar.png" alt="Maria Makar" /><div><h4>Maria Makar</h4><p data-en="Our Swedish referee has officiated every final since the very beginning (2022, 2023, 2024, 2025 &amp; 2026) at the highest level — an exemplary official in every respect." data-sv="Vår svenska domare har dömt samtliga finaler sedan starten (2022, 2023, 2024, 2025 &amp; 2026) på absolut högsta nivå — en föredömlig domare i alla avseenden.">Our Swedish referee has officiated every final since the very beginning (2022, 2023, 2024, 2025 &amp; 2026) at the highest level — an exemplary official in every respect.</p></div></div>
           <div class="hl-card"><img loading="lazy" src="img/nijat-narimanov.jpg" alt="Nijat Narimanov" /><div><h4>Nijat Narimanov</h4><p data-en="Discovered by the academy in 2022 (age 14) — today he plays for IF Brommapojkarna and Azerbaijan's U19 national team." data-sv="Upptäcktes av akademin 2022 (14 år) — idag spelar han för IF Brommapojkarna och Azerbajdzjans U19-landslag.">Discovered by the academy in 2022 (age 14) — today he plays for IF Brommapojkarna and Azerbaijan's U19 national team.</p></div></div>
         </div>
       </div>
@@ -808,22 +773,22 @@ footer a:hover{color:var(--gold)}
     <div class="sec-head rv">
       <span class="kicker" data-en="Champions &amp; archive" data-sv="Mästare &amp; arkiv">Champions &amp; archive</span>
       <h2 data-en="Past <span class='foil'>editions.</span>" data-sv="Tidigare <span class='foil'>upplagor.</span>">Past <span class="foil">editions.</span></h2>
-      <p data-en="Four years, four champions — click a champion to expand every group and knockout result since 2022." data-sv="Fyra år, fyra mästare — klicka på en mästare för att fälla ut alla grupp- och slutspelsresultat sedan 2022.">Four years, four champions — click a champion to expand every group and knockout result since 2022.</p>
+      <p data-en="Five years, five champions — click a champion to expand every group and knockout result since 2022." data-sv="Fem år, fem mästare — klicka på en mästare för att fälla ut alla grupp- och slutspelsresultat sedan 2022.">Five years, five champions — click a champion to expand every group and knockout result since 2022.</p>
     </div>
     <div class="honour-grid" id="honourGrid"></div>
   </div>
 </section>
 
-<!-- ============================== 46 NATIONER GENOM ÅREN ============================== -->
+<!-- ============================== 55 NATIONER GENOM ÅREN ============================== -->
 <section id="alltime">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="kicker" data-en="A global celebration" data-sv="En global fotbollsfest">En global fotbollsfest</span>
-      <h2 data-en="46 nations.<br><span class='foil'>One city.</span>" data-sv="46 nationer.<br><span class='foil'>En stad.</span>">46 nationer.<br><span class="foil">En stad.</span></h2>
-      <p data-en="Since its inception, the Stockholm Cup of Nations has grown into a celebration of football, diversity and cultural integration. A grand total of 46 unique nations have stepped onto our pitches — here they all are, with their number of appearances and the years they played." data-sv="Sedan starten har Stockholm Cup of Nations vuxit till en fest för fotboll, mångfald och integration. Totalt 46 unika nationer har spelat på våra planer — här är alla, med antal deltaganden och åren de var med.">Sedan starten har Stockholm Cup of Nations vuxit till en fest för fotboll, mångfald och integration. Totalt 46 unika nationer har spelat på våra planer — här är alla, med antal deltaganden och åren de var med.</p>
+      <h2 data-en="55 nations.<br><span class='foil'>One city.</span>" data-sv="55 nationer.<br><span class='foil'>En stad.</span>">55 nationer.<br><span class="foil">En stad.</span></h2>
+      <p data-en="Since its inception, the Stockholm Cup of Nations has grown into a celebration of football, diversity and cultural integration. A grand total of 55 unique nations have stepped onto our pitches — here they all are, with their number of appearances and the years they played." data-sv="Sedan starten har Stockholm Cup of Nations vuxit till en fest för fotboll, mångfald och integration. Totalt 55 unika nationer har spelat på våra planer — här är alla, med antal deltaganden och åren de var med.">Sedan starten har Stockholm Cup of Nations vuxit till en fest för fotboll, mångfald och integration. Totalt 55 unika nationer har spelat på våra planer — här är alla, med antal deltaganden och åren de var med.</p>
     </div>
     <div class="nat-grid" id="natGrid"></div>
-    <div class="everpresent rv" data-en="Ever-present since day one: <img class='flagimg' src='img/flags/svg/se.svg' alt=''> Sweden · <img class='flagimg' src='img/flags/svg/br.svg' alt=''> Brazil · <img class='flagimg' src='img/flags/svg/ng.svg' alt=''> Nigeria · <img class='flagimg' src='img/flags/svg/kz.svg' alt=''> Kazakhstan · <img class='flagimg' src='img/flags/svg/kg.svg' alt=''> Kyrgyzstan" data-sv="Med sedan start: <img class='flagimg' src='img/flags/svg/se.svg' alt=''> Sverige · <img class='flagimg' src='img/flags/svg/br.svg' alt=''> Brasilien · <img class='flagimg' src='img/flags/svg/ng.svg' alt=''> Nigeria · <img class='flagimg' src='img/flags/svg/kz.svg' alt=''> Kazakstan · <img class='flagimg' src='img/flags/svg/kg.svg' alt=''> Kirgizistan">Med sedan start: <img class="flagimg" src="img/flags/svg/se.svg" alt=""> Sverige · <img class="flagimg" src="img/flags/svg/br.svg" alt=""> Brasilien · <img class="flagimg" src="img/flags/svg/ng.svg" alt=""> Nigeria · <img class="flagimg" src="img/flags/svg/kz.svg" alt=""> Kazakstan · <img class="flagimg" src="img/flags/svg/kg.svg" alt=""> Kirgizistan</div>
+    <div class="everpresent rv" data-en="Ever-present since day one: <img class='flagimg' src='img/flags/svg/se.svg' alt=''> Sweden · <img class='flagimg' src='img/flags/svg/br.svg' alt=''> Brazil · <img class='flagimg' src='img/flags/svg/ng.svg' alt=''> Nigeria · <img class='flagimg' src='img/flags/svg/kz.svg' alt=''> Kazakhstan" data-sv="Med sedan start: <img class='flagimg' src='img/flags/svg/se.svg' alt=''> Sverige · <img class='flagimg' src='img/flags/svg/br.svg' alt=''> Brasilien · <img class='flagimg' src='img/flags/svg/ng.svg' alt=''> Nigeria · <img class='flagimg' src='img/flags/svg/kz.svg' alt=''> Kazakstan">Med sedan start: <img class="flagimg" src="img/flags/svg/se.svg" alt=""> Sverige · <img class="flagimg" src="img/flags/svg/br.svg" alt=""> Brasilien · <img class="flagimg" src="img/flags/svg/ng.svg" alt=""> Nigeria · <img class="flagimg" src="img/flags/svg/kz.svg" alt=""> Kazakstan</div>
   </div>
 </section>
 
@@ -833,27 +798,12 @@ footer a:hover{color:var(--gold)}
     <div class="sec-head rv">
       <span class="kicker" data-en="The atmosphere" data-sv="Stämningen">Stämningen</span>
       <h2 data-en="Built on honor<br><span class='foil'>and integrity.</span>" data-sv="Byggt på heder<br><span class='foil'>och integritet.</span>">Byggt på heder<br><span class="foil">och integritet.</span></h2>
-      <p data-en="Where the world meets in the heart of Stockholm — flags, fans, food and football." data-sv="Där världen möts i hjärtat av Stockholm — flaggor, fans, mat och fotboll.">Där världen möts i hjärtat av Stockholm — flaggor, fans, mat och fotboll.</p>
+      <p data-en="Where the world meets in the heart of Stockholm — flags, fans and football." data-sv="Där världen möts i hjärtat av Stockholm — flaggor, fans och fotboll.">Där världen möts i hjärtat av Stockholm — flaggor, fans och fotboll.</p>
     </div>
     <div class="gal-grid rv">
-      <figure><img loading="lazy" src="img/gallery-original.jpg" alt="The Original — Stockholm Cup of Nations" /><figcaption data-en="The Original — 2026" data-sv="Originalet — 2026">Originalet — 2026</figcaption></figure>
+      <figure><img loading="lazy" src="img/gallery-original.jpg" alt="The Original — Stockholm Cup of Nations" /><figcaption data-en="Poster · 2026 edition" data-sv="Affisch · upplagan 2026">Poster · 2026 edition</figcaption></figure>
       <figure><img loading="lazy" src="img/gallery-champions.jpg" alt="" /><figcaption data-en="One goal — all united" data-sv="Ett mål — alla förenade">Ett mål — alla förenade</figcaption></figure>
-      <figure><img loading="lazy" src="img/gallery-players.jpg" alt="" /><figcaption data-en="25–26 July · Östermalms IP" data-sv="25–26 juli · Östermalms IP">25–26 juli · Östermalms IP</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============================== MAT & FEST ============================== -->
-<section id="festival">
-  <div class="wrap">
-    <div class="food-card rv">
-      <div class="img"><img loading="lazy" src="img/food.png" alt="El Rinconcito Azul" /></div>
-      <div class="copy">
-        <span class="kicker" data-en="Food &amp; festival" data-sv="Mat &amp; fest">Food &amp; festival</span>
-        <h3 data-en="More than a tournament —<br><span class='foil'>a celebration.</span>" data-sv="Mer än en turnering —<br><span class='foil'>en fest.</span>">More than a tournament —<br><span class="foil">a celebration.</span></h3>
-        <p data-en="Both days, <b>El Rinconcito Azul</b> serves authentic Salvadoran food made with love. Bring the family, taste the world, and soak up the atmosphere at Östermalms IP." data-sv="Båda dagarna serverar <b>El Rinconcito Azul</b> äkta salvadoransk mat lagad med kärlek. Ta med familjen, smaka på världen och njut av stämningen på Östermalms IP.">Both days, <b>El Rinconcito Azul</b> serves authentic Salvadoran food made with love. Bring the family, taste the world, and soak up the atmosphere at Östermalms IP.</p>
-        <div class="loc">📍 <a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%96stermalms+IP%2C+Stockholm" target="_blank" rel="noopener">Östermalms IP ↗</a> · <span data-en="Free entry for spectators" data-sv="Fri entré för publik">Free entry for spectators</span></div>
-      </div>
+      <figure><img loading="lazy" src="img/gallery-players.jpg" alt="" /><figcaption data-en="Poster · 2026 edition" data-sv="Affisch · upplagan 2026">Poster · 2026 edition</figcaption></figure>
     </div>
   </div>
 </section>
@@ -868,11 +818,10 @@ footer a:hover{color:var(--gold)}
     </div>
     <div class="featured rv">
       <div class="tag" data-en="Member association" data-sv="Ansluten förening">Member association</div>
-      <img loading="lazy" src="img/korpen.png" alt="Korpen Svenska Motionsidrottsförbundet" />
-      <p data-en="Stockholm Cup of Nations IF is a member association of Korpen Svenska Motionsidrottsförbundet, part of the Swedish Sports Confederation (RF)." data-sv="Stockholm Cup of Nations IF är en ansluten förening till Korpen Svenska Motionsidrottsförbundet, en del av Riksidrottsförbundet (RF).">Stockholm Cup of Nations IF is a member association of Korpen Svenska Motionsidrottsförbundet, part of the Swedish Sports Confederation (RF).</p>
+      <p data-en="Stockholm Cup of Nations IF is a member association of Korpen Svenska Motionsidrottsförbundet, part of the Swedish Sports Confederation (RF) / SISU." data-sv="Stockholm Cup of Nations IF är en ansluten förening till Korpen Svenska Motionsidrottsförbundet, en del av Riksidrottsförbundet (RF) / SISU.">Stockholm Cup of Nations IF is a member association of Korpen Svenska Motionsidrottsförbundet, part of the Swedish Sports Confederation (RF) / SISU.</p>
     </div>
     <div class="logo-row rv">
-      <div class="logo-item"><img loading="lazy" src="img/academy-logo.png" alt="Stockholm United Sport Academy" /><span data-en="Organiser" data-sv="Arrangör">Organiser</span></div>
+      <div class="logo-item"><img loading="lazy" src="img/academy-logo.png" alt="Stockholm United Sport Academy" /><span>Stockholm United Sport Academy (2022–2026)</span></div>
       <div class="logo-item"><img loading="lazy" src="img/cup-of-nations-logo.png" alt="Stockholm Cup of Nations" /><span>Stockholm Cup of Nations</span></div>
       <a class="logo-item" href="https://ss.churri.se" target="_blank" rel="noopener"><img loading="lazy" src="img/sauce-society.png" alt="Sauce Society" /><span>Sauce Society</span></a>
       <div class="logo-slot" data-en="Your logo here" data-sv="Din logga här">Your logo here</div>
@@ -884,10 +833,10 @@ footer a:hover{color:var(--gold)}
 <!-- ============================== SLUT-CTA ============================== -->
 <section class="final wrap">
   <div class="final-inner rv">
-    <span class="kicker" data-en="Fully booked 2026" data-sv="Fullbokat 2026">Fully booked 2026</span>
-    <h2 data-en="See you at Östermalms IP." data-sv="Vi ses på Östermalms IP.">See you at Östermalms IP.</h2>
-    <p data-en="The 2026 tournament is fully booked — all 32 spots are taken. Waiting list or questions? Reach the organisers." data-sv="Turneringen 2026 är fullbokad — alla 32 platser är tagna. Väntelista eller frågor? Hör av dig till arrangörerna.">The 2026 tournament is fully booked — all 32 spots are taken. Waiting list or questions? Reach the organisers.</p>
-    <a class="btn" href="#register" data-en="Contact the organisers →" data-sv="Kontakta arrangörerna →">Contact the organisers →</a>
+    <span class="kicker" data-en="6th edition · Summer 2027" data-sv="6:e upplagan · Sommaren 2027">6th edition · Summer 2027</span>
+    <h2 data-en="See you at the next edition." data-sv="Vi ses på nästa upplaga.">See you at the next edition.</h2>
+    <p data-en="Dates, venue and registration for the 6th edition are announced in early 2027. Want a spot or have questions? Join the waitlist." data-sv="Datum, arena och anmälan för den 6:e upplagan presenteras i början av 2027. Vill du ha en plats eller har frågor? Ställ dig på väntelistan.">Dates, venue and registration for the 6th edition are announced in early 2027. Want a spot or have questions? Join the waitlist.</p>
+    <a class="btn" href="#register" data-en="Join the waitlist →" data-sv="Ställ dig på väntelistan →">Join the waitlist →</a>
   </div>
 </section>
 
@@ -899,19 +848,17 @@ footer a:hover{color:var(--gold)}
           <img src="img/cup-of-nations-logo.png" alt="Stockholm Cup of Nations" />
           <img class="acad" loading="lazy" src="img/academy-logo.png" alt="Stockholm United Sport Academy" />
         </div>
-        <p data-en="Organised by <b style='color:var(--text)'>Stockholm United Sport Academy</b> — a non-profit founded in 2022 to unite cultures through football." data-sv="Arrangeras av <b style='color:var(--text)'>Stockholm United Sport Academy</b> — en ideell förening grundad 2022 för att förena kulturer genom fotboll.">Organised by <b style="color:var(--text)">Stockholm United Sport Academy</b> — a non-profit founded in 2022 to unite cultures through football.</p>
+        <p data-en="Founded by <b style='color:var(--text)'>Stockholm United Sport Academy</b> (2022–2026) · Organised by <b style='color:var(--text)'>Stockholm Cup of Nations IF</b> (org.nr 802554-8267)" data-sv="Grundad av <b style='color:var(--text)'>Stockholm United Sport Academy</b> (2022–2026) · Arrangeras av <b style='color:var(--text)'>Stockholm Cup of Nations IF</b> (org.nr 802554-8267)">Founded by <b style="color:var(--text)">Stockholm United Sport Academy</b> (2022–2026) · Organised by <b style="color:var(--text)">Stockholm Cup of Nations IF</b> (org.nr 802554-8267)</p>
         <p class="motto">"Only Football. No Politics. Respect the Game."</p>
       </div>
       <div>
         <h4 data-en="Explore" data-sv="Utforska">Explore</h4>
         <a href="#format" data-en="Format" data-sv="Format">Format</a>
-        <a href="#nations" data-en="The 32" data-sv="De 32">The 32</a>
-        <a href="#groups" class="js-groups-link" data-en="Groups" data-sv="Grupper" hidden>Groups</a>
-        <a href="resultat-2026.html" data-en="Results 2026" data-sv="Resultat 2026">Results 2026</a>
+        <a href="#honour" data-en="Champions &amp; Archive" data-sv="Mästare &amp; arkiv">Champions &amp; Archive</a>
+        <a href="#alltime" data-en="Nations" data-sv="Nationer">Nations</a>
         <a href="regler/" data-en="Rules" data-sv="Regler">Rules</a>
-        <a href="#register" data-en="Register 2026" data-sv="Anmälan 2026">Register 2026</a>
+        <a href="#register" data-en="Register" data-sv="Anmälan">Register</a>
         <a href="#about" data-en="About us" data-sv="Om oss">About us</a>
-        <a href="#honour" data-en="Champions" data-sv="Mästare">Champions</a>
       </div>
       <div>
         <h4 data-en="Contact" data-sv="Kontakt">Contact</h4>
@@ -920,16 +867,16 @@ footer a:hover{color:var(--gold)}
         <a href="https://vm.tiktok.com/ZNRGywWNF/" target="_blank" rel="noopener">TikTok</a>
       </div>
       <div>
-        <h4 data-en="Venue" data-sv="Arena">Venue</h4>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%96stermalms+IP%2C+Stockholm" target="_blank" rel="noopener">Östermalms IP ↗</a>
+        <h4 data-en="Next edition" data-sv="Nästa upplaga">Next edition</h4>
+        <a data-en="6th edition · Summer 2027" data-sv="6:e upplagan · Sommaren 2027">6th edition · Summer 2027</a>
         <a data-en="Stockholm, Sweden" data-sv="Stockholm, Sverige">Stockholm, Sweden</a>
-        <a data-en="25–26 July 2026" data-sv="25–26 juli 2026">25–26 July 2026</a>
+        <a data-en="Dates &amp; venue announced soon" data-sv="Datum &amp; arena presenteras snart">Dates &amp; venue announced soon</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Stockholm Cup of Nations · Stockholm United Sport Academy</span>
-      <span class="madeby">Made by <a href="https://sriracha.churri.se" target="_blank" rel="noopener">Sriracha</a></span>
-      <span data-en="25–26 July 2026 · Östermalms IP" data-sv="25–26 juli 2026 · Östermalms IP">25–26 juli 2026 · Östermalms IP</span>
+      <span>© 2022–2026 Stockholm Cup of Nations IF</span>
+      <span class="madeby">Made by <a href="https://srirachastudio.se" target="_blank" rel="noopener">Sriracha</a></span>
+      <span data-en="Stockholm, Sweden" data-sv="Stockholm, Sverige">Stockholm, Sweden</span>
     </div>
     <div style="text-align:center;margin-top:28px">
       <a class="btn btn-line" href="#top" data-en="↑ Back to top" data-sv="↑ Till toppen">↑ Back to top</a>
@@ -952,7 +899,7 @@ function applyLang(lang){
   });
   document.querySelectorAll('#langBtn .lng').forEach(el=>
     el.classList.toggle('active',el.getAttribute('data-set')===lang));
-  renderNations(lang); renderTicker(lang); renderHonour(lang); renderAlltime(lang);
+  renderTicker(lang); renderHonour(lang); renderAlltime(lang);
   try{ localStorage.setItem('scon_lang',lang); }catch(e){}
 }
 let curLang='en';
@@ -980,50 +927,7 @@ navLinks.addEventListener('click',e=>{ if(e.target.tagName==='A') navLinks.class
   }
 })();
 
-/* ================= NEDRÄKNING ================= */
-(function(){
-  const T=new Date('2026-07-25T12:00:00+02:00').getTime();
-  const el={d:document.getElementById('cd-d'),h:document.getElementById('cd-h'),
-            m:document.getElementById('cd-m'),s:document.getElementById('cd-s')};
-  const pad=n=>String(n).padStart(2,'0');
-  function tick(){
-    let ms=Math.max(0,T-Date.now());
-    const d=Math.floor(ms/864e5); ms-=d*864e5;
-    const h=Math.floor(ms/36e5);  ms-=h*36e5;
-    const m=Math.floor(ms/6e4);   ms-=m*6e4;
-    el.d.textContent=pad(d); el.h.textContent=pad(h);
-    el.m.textContent=pad(m); el.s.textContent=pad(Math.floor(ms/1e3));
-  }
-  tick(); setInterval(tick,1000);
-})();
-
-/* ================= DE 32 — preliminär laguppställning 2026 ================= */
-const NATIONS32=[
-  ['se','Sweden','Sverige'],['br','Brazil','Brasilien'],['fr','France','Frankrike'],['uy','Uruguay','Uruguay'],
-  ['ua','Ukraine','Ukraina'],['cd','DR Congo','DR Kongo'],['mx','Mexico','Mexiko'],['al','Albania','Albanien'],
-  ['af','Afghanistan','Afghanistan'],['bd','Bangladesh','Bangladesh'],['sy','Syria','Syrien'],['tz','Tanzania','Tanzania'],
-  ['so','Somalia','Somalia'],['sv','El Salvador','El Salvador'],['kurdistan','Kurdistan','Kurdistan'],['uz','Uzbekistan','Uzbekistan'],
-  ['az','Azerbaijan','Azerbajdzjan'],['ba','Bosnia & Herz.','Bosnien & Herc.'],['sd','Sudan','Sudan'],['ng','Nigeria','Nigeria'],
-  ['es','Spain','Spanien'],['tj','Tajikistan','Tadzjikistan'],['kz','Kazakhstan','Kazakstan'],['xk','Kosovo','Kosovo'],
-  ['ss','South Sudan','Sydsudan'],['jo','Jordan','Jordanien'],['cl','Chile','Chile'],['id','Indonesia','Indonesien'],
-  ['ni','Nicaragua','Nicaragua'],['ec','Ecuador','Ecuador'],['ug','Uganda','Uganda'],['rs','Serbia','Serbien']
-];
-function renderNations(l){
-  const li=l==='sv'?2:1;
-  document.getElementById('nationsGrid').innerHTML=NATIONS32.map(([iso,en,sv],i)=>{
-    const no=String(i+1).padStart(2,'0');
-    const fl=iso?'<img src="img/flags/svg/'+iso+'.svg" alt="">':'<span class="ph">TBC</span>';
-    return '<div class="nation'+(iso?'':' tbc')+' rv in" style="transition-delay:'+(i%4*60)+'ms">'+
-      fl+'<div><span class="no">'+no+(iso?'':' ✱')+'</span><b>'+(l==='sv'?sv:en)+'</b></div></div>';
-  }).join('');
-}
-function renderTicker(l){
-  const one=NATIONS32.filter(n=>n[0]).map(([iso,en,sv])=>
-    '<span class="t"><img src="img/flags/svg/'+iso+'.svg" alt="">'+(l==='sv'?sv:en)+'</span>').join('');
-  document.getElementById('ticker').innerHTML=one+one;
-}
-
-/* ================= ARKIV — alla resultat 2022–2025 (från gamla sajten) ================= */
+/* ================= ARKIV — alla resultat 2022–2026 (2026 fryst från resultatdatabasen 2026-12-11) ================= */
 const NAT3={
   ALB:['al','Albania','Albanien'], AZE:['az','Azerbaijan','Azerbajdzjan'], TUN:['tn','Tunisia','Tunisien'],
   KAZ:['kz','Kazakhstan','Kazakstan'], ITA:['it','Italy','Italien'], GRE:['gr','Greece','Grekland'],
@@ -1040,11 +944,29 @@ const NAT3={
   ETI:['et','Ethiopia','Etiopien'], SYR:['sy','Syria','Syrien'], GAM:['gm','Gambia','Gambia'],
   ROM:['ro','Romania','Rumänien'], DRC:['cd','DR Congo','DR Kongo'], PAK:['pk','Pakistan','Pakistan'],
   IRQ:['iq','Iraq','Irak'], BNG:['bd','Bangladesh','Bangladesh'], SUD:['sd','Sudan','Sudan'],
-  IND:['id','Indonesia','Indonesien'], CBV:['cv','Cape Verde','Kap Verde'], SER:['rs','Serbia','Serbien']
+  IND:['id','Indonesia','Indonesien'], CBV:['cv','Cape Verde','Kap Verde'], SER:['rs','Serbia','Serbien'],
+  CHI:['cl','Chile','Chile'], SLV:['sv','El Salvador','El Salvador'], JOR:['jo','Jordan','Jordanien'],
+  KOS:['xk','Kosovo','Kosovo'], KUR:['kurdistan','Kurdistan','Kurdistan'], SOM:['so','Somalia','Somalia'],
+  ESP:['es','Spain','Spanien'], TJK:['tj','Tajikistan','Tadzjikistan'], UGA:['ug','Uganda','Uganda']
 };
 const RT={ R16:['Round of 16','Åttondelsfinal'], QF:['Quarter-finals','Kvartsfinaler'],
            SF:['Semi-finals','Semifinaler'], F:['Final','Final'] };
 const YEARS={
+  '2026':{ champ:'SOM', venue:'Östermalms IP', nations:32, full:'resultat-2026.html', groups:[
+      ['A',[['NIG','9-5',6],['CHI','4-3',5],['SYR','4-6',4],['BOS','0-3',1]]],
+      ['B',[['IND','5-3',6],['UKR','5-6',6],['SYD','5-3',4],['TJK','3-6',1]]],
+      ['C',[['SOM','9-1',6],['UZB','5-3',6],['KOS','6-7',6],['KUR','0-9',0]]],
+      ['D',[['MEX','8-2',9],['AFG','6-6',3],['JOR','4-7',3],['TAN','4-7',3]]],
+      ['E',[['BNG','8-1',9],['NIC','5-5',4],['AZE','10-7',3],['UGA','1-11',1]]],
+      ['F',[['ALB','11-2',9],['DRC','6-4',6],['ECU','4-6',3],['FRA','0-9',0]]],
+      ['G',[['URU','16-1',9],['ESP','5-5',6],['KAZ','2-7',3],['SLV','1-11',0]]],
+      ['H',[['SER','9-4',7],['SUD','11-4',6],['BRA','6-9',3],['SWE','2-11',1]]]
+    ], ko:[
+      ['R16',[['NIG',1,0,'UKR'],['IND',0,0,'UZB','1-3'],['SOM',6,1,'AFG'],['MEX',0,0,'NIC','1-3'],['BNG',3,1,'DRC'],['ALB',1,0,'ESP'],['URU',5,1,'SUD'],['SER',2,0,'CHI']]],
+      ['QF',[['NIG',3,2,'UZB'],['SOM',3,0,'NIC'],['BNG',3,1,'ALB'],['URU',0,0,'SER','4-5']]],
+      ['SF',[['NIG',1,3,'SOM'],['BNG',1,0,'SER']]],
+      ['F',[['SOM',6,2,'BNG']]]
+    ]},
   '2025':{ champ:'URU', venue:'Östermalms IP', nations:32, groups:[
       ['A',[['TAN','9-4',6],['AFG','4-4',6],['SWE','6-8',3],['BRA','6-9',3]]],
       ['B',[['SYD','12-3',6],['UZB','10-3',6],['UKR','6-1',6],['MAL','0-21',0]]],
@@ -1092,21 +1014,29 @@ const YEARS={
     ]}
 };
 const fimg=iso=>'<img class="flagimg" src="img/flags/svg/'+iso+'.svg" alt="">';
-/* Alla nationer genom åren (46 st) — [kod, deltaganden, år] från gamla sajten */
+/* Alla nationer genom åren (55 st) — [kod, deltaganden, år] */
 const ALLTIME=[
-  ['AFG',1,'2025'],['ALB',3,'2022, 2023, 2025'],['ARG',1,'2022'],['AZE',2,'2022, 2024'],
-  ['BNG',1,'2025'],['BOS',1,'2023'],['BRA',4,'2022, 2023, 2024, 2025'],['CBV',1,'2025'],
-  ['COL',2,'2022, 2023'],['CRO',3,'2022, 2023, 2025'],['DRC',1,'2025'],['ECU',2,'2023, 2024'],
-  ['EGY',1,'2022'],['EST',1,'2023'],['ETI',1,'2025'],['FRA',2,'2022, 2025'],
-  ['GAM',1,'2025'],['GEO',3,'2023, 2024, 2025'],['GHA',1,'2025'],['GRE',1,'2022'],
-  ['IND',1,'2025'],['IRQ',1,'2025'],['ITA',1,'2022'],['KAZ',4,'2022, 2023, 2024, 2025'],
-  ['KYR',4,'2022, 2023, 2024, 2025'],['LAT',1,'2023'],['MAL',1,'2025'],['MEX',2,'2024, 2025'],
-  ['MOL',1,'2025'],['NIC',1,'2024'],['NIG',4,'2022, 2023, 2024, 2025'],['PAK',1,'2025'],
-  ['POL',2,'2023, 2024'],['ROM',1,'2025'],['SEN',1,'2024'],['SER',1,'2025'],
-  ['SYD',1,'2025'],['SUD',1,'2025'],['SWE',4,'2022, 2023, 2024, 2025'],['SYR',1,'2025'],
-  ['TAN',2,'2024, 2025'],['TUN',1,'2022'],['TUR',2,'2024, 2025'],['UKR',3,'2023, 2024, 2025'],
-  ['URU',2,'2022, 2025'],['UZB',3,'2023, 2024, 2025']
+  ['AFG',2,'2025, 2026'],['ALB',4,'2022, 2023, 2025, 2026'],['ARG',1,'2022'],['AZE',3,'2022, 2024, 2026'],
+  ['BNG',2,'2025, 2026'],['BOS',2,'2023, 2026'],['BRA',5,'2022, 2023, 2024, 2025, 2026'],['CBV',1,'2025'],
+  ['CHI',1,'2026'],['COL',2,'2022, 2023'],['CRO',3,'2022, 2023, 2025'],['DRC',2,'2025, 2026'],
+  ['ECU',3,'2023, 2024, 2026'],['EGY',1,'2022'],['SLV',1,'2026'],['EST',1,'2023'],
+  ['ETI',1,'2025'],['FRA',3,'2022, 2025, 2026'],['GAM',1,'2025'],['GEO',3,'2023, 2024, 2025'],
+  ['GHA',1,'2025'],['GRE',1,'2022'],['IND',2,'2025, 2026'],['IRQ',1,'2025'],
+  ['ITA',1,'2022'],['JOR',1,'2026'],['KAZ',5,'2022, 2023, 2024, 2025, 2026'],['KOS',1,'2026'],
+  ['KUR',1,'2026'],['KYR',4,'2022, 2023, 2024, 2025'],['LAT',1,'2023'],['MAL',1,'2025'],
+  ['MEX',3,'2024, 2025, 2026'],['MOL',1,'2025'],['NIC',2,'2024, 2026'],['NIG',5,'2022, 2023, 2024, 2025, 2026'],
+  ['PAK',1,'2025'],['POL',2,'2023, 2024'],['ROM',1,'2025'],['SEN',1,'2024'],
+  ['SER',2,'2025, 2026'],['SOM',1,'2026'],['SYD',2,'2025, 2026'],['ESP',1,'2026'],
+  ['SUD',2,'2025, 2026'],['SWE',5,'2022, 2023, 2024, 2025, 2026'],['SYR',2,'2025, 2026'],['TJK',1,'2026'],
+  ['TAN',3,'2024, 2025, 2026'],['TUN',1,'2022'],['TUR',2,'2024, 2025'],['UGA',1,'2026'],
+  ['UKR',4,'2023, 2024, 2025, 2026'],['URU',3,'2022, 2025, 2026'],['UZB',4,'2023, 2024, 2025, 2026']
 ];
+/* Flaggbandet i hero: alla 55 nationer 2022–2026 */
+function renderTicker(l){
+  const one=ALLTIME.map(([code])=>{ const t=NAT3[code];
+    return '<span class="t"><img src="img/flags/svg/'+t[0]+'.svg" alt="">'+(l==='sv'?t[2]:t[1])+'</span>'; }).join('');
+  document.getElementById('ticker').innerHTML=one+one;
+}
 function renderAlltime(l){
   const host=document.getElementById('natGrid'); if(!host) return;
   host.innerHTML=ALLTIME.map(([code,cnt,yrs])=>{
@@ -1152,11 +1082,14 @@ function editionHtml(year,l){
     '<span>🏆 '+(l==='sv'?'Mästare':'Champion')+': '+natFlag(d.champ)+' '+natName(d.champ,l)+'</span></div>'+
     '<div class="ed-groups">'+groups+'</div>'+
     '<div class="ed-note">'+note+'</div>'+
-    '<div class="ed-ko">'+ko+'</div></div>';
+    '<div class="ed-ko">'+ko+'</div>'+
+    (d.full?'<div style="text-align:center;margin-top:26px"><a class="btn btn-line" href="'+d.full+'">'+
+      (l==='sv'?'Alla matcher, tider &amp; slutspelsträd '+year+' →':'Every match, schedule &amp; bracket '+year+' →')+'</a></div>':'')+
+    '</div>';
 }
 function renderHonour(l){
   const grid=document.getElementById('honourGrid');
-  const order=['2025','2024','2023','2022'];
+  const order=['2026','2025','2024','2023','2022'];
   grid.innerHTML=order.map((y,i)=>{
     const d=YEARS[y], t=NAT3[d.champ];
     return '<button type="button" class="plaque rv in'+(openYear===y?' open':'')+'" data-year="'+y+'" aria-expanded="'+(openYear===y)+'">'+
@@ -1194,7 +1127,7 @@ regForm.addEventListener('submit',async e=>{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
-        _subject:'Stockholm Cup of Nations 2026 — Laganmälan: '+(d.get('team')||''),
+        _subject:'Stockholm Cup of Nations — Väntelista 2027: '+(d.get('team')||''),
         _template:'table',
         _captcha:'false',
         _cc:'rufberg73@hotmail.com',
@@ -1208,11 +1141,11 @@ regForm.addEventListener('submit',async e=>{
     const j=await r.json().catch(()=>({}));
     if(!r.ok||j.success===false||j.success==='false') throw new Error(j.message||('HTTP '+r.status));
     regForm.reset();
-    btn.textContent=sv?'✓ Anmälan skickad!':'✓ Registration sent!';
+    btn.textContent=sv?'✓ Skickat — vi hör av oss!':'✓ Sent — we\'ll be in touch!';
     setTimeout(()=>{ btn.disabled=false; applyLang(document.documentElement.lang); },6000);
   }catch(err){
     // Reservväg: öppna besökarens e-postapp med anmälan förifylld
-    const subject=encodeURIComponent('Stockholm Cup of Nations 2026 — '+(sv?'Laganmälan':'Team registration'));
+    const subject=encodeURIComponent('Stockholm Cup of Nations — '+(sv?'Väntelista 2027':'Waitlist 2027'));
     const body=encodeURIComponent(
       (sv?'Lag / Nation: ':'Team / Nation: ')+(d.get('team')||'')+'\n'+
       (sv?'Kontaktperson: ':'Contact person: ')+(d.get('contact')||'')+'\n'+
@@ -1229,71 +1162,6 @@ if(vPoster) vPoster.addEventListener('click',()=>{
   vPoster.closest('.video-wrap').innerHTML=
     '<iframe src="https://www.youtube-nocookie.com/embed/MbopngPpax4?autoplay=1&rel=0&playsinline=1" title="Stockholm Cup of Nations" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>';
 });
-
-/* ================= RESULTATKNAPPEN: låst till 23 juli (efter gruppdragningen) ================= */
-(function(){
-  const OPEN=new Date('2026-07-23T00:00:00+02:00').getTime();
-  if(Date.now()>=OPEN) return;   // efter 23 juli fungerar länkarna som vanligt
-  document.querySelectorAll('a[href="resultat-2026.html"]').forEach(a=>{
-    a.classList.add('locked');
-    const dot=a.querySelector('.live-dot'); if(dot) dot.remove();
-    if(a.classList.contains('btn')) a.insertAdjacentHTML('afterbegin','<span aria-hidden="true">🔒</span>');
-    a.addEventListener('click',e=>{
-      e.preventDefault();
-      showMiniToast(document.documentElement.lang==='sv'
-        ?'🔒 Resultatsidan öppnas den 23 juli — efter den officiella gruppdragningen.'
-        :'🔒 The results page opens on 23 July — after the official group draw.');
-    });
-  });
-})();
-let mtT=null;
-function showMiniToast(msg){
-  let t=document.getElementById('minitoast');
-  if(!t){ t=document.createElement('div'); t.id='minitoast'; document.body.appendChild(t); }
-  t.textContent=msg; t.classList.add('show');
-  clearTimeout(mtT); mtT=setTimeout(()=>t.classList.remove('show'),3400);
-}
-
-/* ===== Grupperna på startsidan: live från Supabase, syns kl 00:00 den 23 juli ===== */
-(function(){
-  const OPEN=new Date('2026-07-23T00:00:00+02:00').getTime();
-  const SB_URL='https://mwempjsaylynnyzqdtno.supabase.co';
-  const SB_KEY='sb_publishable_D9RvjAByxZUld9C4WwfqVA_zTQzx4Kc';
-  const sec=document.getElementById('groups'), host=document.getElementById('homeGroups');
-  if(!sec||!host) return;
-  const esc=s=>(s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const flag=x=>{ const c=(x.code||'').toLowerCase().replace(/[^a-z-]/g,''); return c?'<img class="flagimg" src="img/flags/svg/'+c+'.svg" alt="" onerror="this.remove()">':(x.flag?esc(x.flag):''); };
-  const lang=()=>{ try{ return localStorage.getItem('scon_lang')==='en'?'en':'sv'; }catch(e){ return 'sv'; } };
-  let TEAMS=null;
-  function render(){
-    if(!TEAMS) return;
-    const l=lang();
-    const groups=[...new Set(TEAMS.map(x=>x.group_name).filter(Boolean))].sort();
-    if(!groups.length) return;
-    host.innerHTML=groups.map(g=>{
-      const rows=TEAMS.filter(x=>x.group_name===g).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
-      return '<div class="gcard"><div class="gtop">'+(l==='sv'?'Grupp ':'Group ')+g+'</div>'+
-        '<ul class="glist">'+rows.map(x=>'<li>'+flag(x)+'<span>'+esc(x.name)+'</span></li>').join('')+'</ul></div>';
-    }).join('');
-    sec.hidden=false;
-    sec.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));   // säkerställ att sektionen syns
-    document.querySelectorAll('.js-groups-link').forEach(a=>{ a.hidden=false; });   // visa meny-länken samtidigt
-  }
-  async function load(){
-    if(Date.now()<OPEN && !/[?&](preview|forhandsvisning)\b/i.test(location.search)) return;   // före 23 juli 00:00 dold; ?preview visar den ändå
-    try{
-      const [s,t]=await Promise.all([
-        fetch(SB_URL+'/rest/v1/settings?year=eq.2026&select=data',{headers:{apikey:SB_KEY}}).then(r=>r.json()),
-        fetch(SB_URL+'/rest/v1/teams?year=eq.2026&select=code,name,flag,group_name,sort_order&order=group_name&order=sort_order',{headers:{apikey:SB_KEY}}).then(r=>r.json())
-      ]);
-      const published=!!(s&&s[0]&&s[0].data&&s[0].data.published);
-      if(!published || !Array.isArray(t) || !t.length) return;
-      TEAMS=t; render();
-    }catch(e){ /* dold vid fel */ }
-  }
-  load();
-  document.querySelectorAll('#langBtn .lng').forEach(el=>el.addEventListener('click',()=>{ if(TEAMS) render(); }));
-})();
 
 /* ================= SCROLL-PROGRESSBAR (gul, botten) ================= */
 (function(){
